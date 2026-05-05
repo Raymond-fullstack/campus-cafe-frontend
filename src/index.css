@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+body { background: #f8fafc; color: #0f172a; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+.btn { @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]; }
+.btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-700 shadow-sm hover:shadow-md; }
+.btn-accent { @apply btn bg-accent-500 text-white hover:bg-accent-600 shadow-sm hover:shadow-md; }
+.btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700 shadow-sm hover:shadow-md; }
+.btn-ghost { @apply btn bg-white border border-gray-200 hover:bg-gray-50 shadow-sm hover:shadow-md; }
+.input { @apply w-full px-3 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500 transition-all duration-200 placeholder:text-gray-400; }
+.card { @apply bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow duration-200; }
+.badge { @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium; }
+
+.table { @apply w-full text-sm; }
+.table th { @apply py-3 px-4 text-left text-gray-600 font-medium bg-gray-50/50; }
+.table td { @apply py-3 px-4; }
+.table tbody tr { @apply hover:bg-gray-50/50 transition-colors duration-150; }
+.table tbody tr:last-child { @apply border-b-0; }
+
+.input-group { @apply relative; }
+.input-with-icon { @apply pr-10; }
+.input-icon { @apply absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 cursor-pointer transition-colors; }
+
+.loading-spinner { @apply inline-block w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin; }
+
+.toast { @apply fixed top-4 right-4 z-50 max-w-sm p-4 rounded-lg shadow-lg border transition-all duration-300; }
+.toast-success { @apply bg-green-50 text-green-800 border-green-200; }
+.toast-error { @apply bg-red-50 text-red-800 border-red-200; }
+.toast-info { @apply bg-blue-50 text-blue-800 border-blue-200; }
+
+.empty-state { @apply py-12 text-center; }
+.empty-state-icon { @apply w-16 h-16 mx-auto mb-4 text-gray-300; }
+.empty-state-title { @apply text-lg font-medium text-gray-900 mb-2; }
+.empty-state-description { @apply text-sm text-gray-500; }
+
+.confirm-dialog { @apply fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4; }
+.confirm-dialog-content { @apply bg-white rounded-xl shadow-xl max-w-md w-full p-6; }
+.confirm-dialog-title { @apply text-lg font-semibold mb-2; }
+.confirm-dialog-message { @apply text-sm text-gray-600 mb-6; }
+.confirm-dialog-actions { @apply flex gap-3 justify-end; }
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
