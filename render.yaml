@@ -1,0 +1,24 @@
+# Render deployment configuration for both backend and frontend services.
+# This file lives at the repository root and defines two services:
+# - a Python backend in backend/
+# - a static React frontend in frontend/
+services:
+  - type: static_site
+    name: cafeteria-frontend
+    env: node
+    region: oregon
+    plan: free
+    branch: main
+    root: frontend
+    buildCommand: npm install && npm run build
+    publishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        value: "https://benzene-cafe.onrender.com/api" # Replace with your backend service URL
+
+# Production secrets should be set in Render's dashboard, not committed to Git.
+# Required backend secrets:
+#   DATABASE_URL
+#   JWT_SECRET
+# Recommended backend env var:
+#   CORS_ORIGINS (set to your frontend URL, e.g. https://cafeteria-frontend.onrender.com)
